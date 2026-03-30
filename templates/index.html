@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="mb-4">
+    <h2 class="fw-bold">Dashboard</h2>
+    <p class="text-muted">Welcome to Gym Manager — here's today's overview</p>
+</div>
+
+<!-- Stat Cards Row -->
+<div class="row g-4 mb-5">
+
+    <!-- Total Members -->
+    <div class="col-md-3">
+        <div class="card text-white bg-primary shadow h-100">
+            <div class="card-body text-center py-4">
+                <div class="display-4 fw-bold">{{ total_members }}</div>
+                <div class="mt-2 fs-5">👤 Total Members</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Memberships -->
+    <div class="col-md-3">
+        <div class="card text-white bg-success shadow h-100">
+            <div class="card-body text-center py-4">
+                <div class="display-4 fw-bold">{{ active_memberships }}</div>
+                <div class="mt-2 fs-5">✅ Active Plans</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Expired Memberships -->
+    <div class="col-md-3">
+        <div class="card text-white bg-danger shadow h-100">
+            <div class="card-body text-center py-4">
+                <div class="display-4 fw-bold">{{ expired_memberships }}</div>
+                <div class="mt-2 fs-5">❌ Expired Plans</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Monthly Revenue -->
+    <div class="col-md-3">
+        <div class="card text-white bg-warning shadow h-100">
+            <div class="card-body text-center py-4">
+                <div class="display-4 fw-bold">₹{{ monthly_revenue }}</div>
+                <div class="mt-2 fs-5">💰 This Month</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Quick Links -->
+<h5 class="mb-3 text-muted">Quick Actions</h5>
+<div class="row g-3">
+    <div class="col-md-3">
+        <a href="/add_member" class="btn btn-outline-primary w-100 py-3">
+            ➕ Add Member
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="/assign_membership" class="btn btn-outline-success w-100 py-3">
+            📋 Assign Plan
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="/add_payment" class="btn btn-outline-warning w-100 py-3">
+            💳 Log Payment
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="/members" class="btn btn-outline-dark w-100 py-3">
+            👥 View Members
+        </a>
+    </div>
+</div>
+
+{% endblock %}

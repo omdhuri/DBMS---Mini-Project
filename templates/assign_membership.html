@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row">
+    <!-- Left: Assign Form -->
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Assign Membership</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/assign_membership">
+
+                    <div class="mb-3">
+                        <label class="form-label">Select Member</label>
+                        <select name="member_id" class="form-control" required>
+                            {% for m in members %}
+                            <option value="{{ m.member_id }}">{{ m.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Select Plan</label>
+                        <select name="plan_id" class="form-control" required>
+                            {% for p in plans %}
+                            <option value="{{ p.plan_id }}">
+                                {{ p.name }} — {{ p.duration_months }} month(s) — ₹{{ p.price }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Start Date</label>
+                        <input type="date" name="start_date" class="form-control" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Assign Plan</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: Memberships Table -->
+    <div class="col-md-8">
+        <h4 class="mb-3">All Memberships</h4>
+        <table class="table table-bordered table-hover bg-white">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Member</th>
+                    <th>Plan</th>
+                    <th>Start</th>
+                    <th>End</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ms in memberships %}
+                <tr>
+                    <td>{{ ms.membership_id }}</td>
+                    <td>{{ ms.member_name }}</td>
+                    <td>{{ ms.plan_name }}</td>
+                    <td>{{ ms.start_date }}</td>
+                    <td>{{ ms.end_date }}</td>
+                    <td>
+                        {% if ms.status == 'active' %}
+                            <span class="badge bg-success">Active</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Expired</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted">No memberships yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
